@@ -1,0 +1,14 @@
+$ git status --short -- . ":!evidence"
+ M server/index.js
+ M src/date.js
+?? tests/date.test.js
+?? tests/reschedule.test.js
+
+$ git diff --stat
+ server/index.js | 33 +++++++++++++++++++++++++++++----
+ src/date.js     | 11 +++++++++++
+ 2 files changed, 40 insertions(+), 4 deletions(-)
+
+$ sha256sum tests/date.test.js tests/reschedule.test.js
+3a18cde524ca06b42e2616387fd92c193171a5b905c730754970bb192b9df9ed  tests/date.test.js
+bce509324914a1dd9283a5b8327a5fc95c7e441433f6485a1742ba19b6059c3a  tests/reschedule.test.js

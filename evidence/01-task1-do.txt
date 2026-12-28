@@ -1,0 +1,126 @@
+$ node --test tests/date.test.js
+TAP version 13
+# Subtest: lịch ngày sau là chưa bắt đầu, kể cả khi giờ trong ngày nhỏ hơn giờ hiện tại
+not ok 1 - lịch ngày sau là chưa bắt đầu, kể cả khi giờ trong ngày nhỏ hơn giờ hiện tại
+  ---
+  duration_ms: 0.585301
+  type: 'test'
+  location: '/home/claude/cntt4_aidd_session011_ex8/tests/date.test.js:8:1'
+  failureType: 'testCodeFailure'
+  error: 'dateRules.isBookingNotStarted is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/cntt4_aidd_session011_ex8/tests/date.test.js:9:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: lịch ngày trước là đã bắt đầu, kể cả khi giờ trong ngày lớn hơn giờ hiện tại
+not ok 2 - lịch ngày trước là đã bắt đầu, kể cả khi giờ trong ngày lớn hơn giờ hiện tại
+  ---
+  duration_ms: 0.132987
+  type: 'test'
+  location: '/home/claude/cntt4_aidd_session011_ex8/tests/date.test.js:12:1'
+  failureType: 'testCodeFailure'
+  error: 'dateRules.isBookingNotStarted is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/cntt4_aidd_session011_ex8/tests/date.test.js:13:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: cùng ngày: sau giờ hiện tại là chưa bắt đầu, đúng giờ hoặc trước đó là đã bắt đầu
+not ok 3 - cùng ngày: sau giờ hiện tại là chưa bắt đầu, đúng giờ hoặc trước đó là đã bắt đầu
+  ---
+  duration_ms: 0.075845
+  type: 'test'
+  location: '/home/claude/cntt4_aidd_session011_ex8/tests/date.test.js:16:1'
+  failureType: 'testCodeFailure'
+  error: 'dateRules.isBookingNotStarted is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/cntt4_aidd_session011_ex8/tests/date.test.js:17:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: khoảng giờ hợp lệ khi giờ kết thúc sau giờ bắt đầu
+not ok 4 - khoảng giờ hợp lệ khi giờ kết thúc sau giờ bắt đầu
+  ---
+  duration_ms: 0.067728
+  type: 'test'
+  location: '/home/claude/cntt4_aidd_session011_ex8/tests/date.test.js:22:1'
+  failureType: 'testCodeFailure'
+  error: 'dateRules.isValidTimeRange is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/cntt4_aidd_session011_ex8/tests/date.test.js:23:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: giờ kết thúc bằng hoặc trước giờ bắt đầu là không hợp lệ
+not ok 5 - giờ kết thúc bằng hoặc trước giờ bắt đầu là không hợp lệ
+  ---
+  duration_ms: 0.065823
+  type: 'test'
+  location: '/home/claude/cntt4_aidd_session011_ex8/tests/date.test.js:27:1'
+  failureType: 'testCodeFailure'
+  error: 'dateRules.isValidTimeRange is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/cntt4_aidd_session011_ex8/tests/date.test.js:28:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: giờ không đúng dạng HH:MM là không hợp lệ
+not ok 6 - giờ không đúng dạng HH:MM là không hợp lệ
+  ---
+  duration_ms: 0.942604
+  type: 'test'
+  location: '/home/claude/cntt4_aidd_session011_ex8/tests/date.test.js:32:1'
+  failureType: 'testCodeFailure'
+  error: 'dateRules.isValidTimeRange is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/cntt4_aidd_session011_ex8/tests/date.test.js:46:28)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 0
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62.252936
+
+$ sha256sum tests/date.test.js
+3a18cde524ca06b42e2616387fd92c193171a5b905c730754970bb192b9df9ed  tests/date.test.js

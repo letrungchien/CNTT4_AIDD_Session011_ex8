@@ -1,0 +1,17 @@
+$ node evidence/goi-doi-gio.mjs   (máy chủ thật, cơ sở dữ liệu tạm)
+POST /api/bookings {"roomId":1,"owner":"Nam","date":"2027-06-01","title":"Thử đổi giờ","startTime":"09:00","endTime":"10:00"}
+  -> 201 {"ok":true}
+POST /api/bookings {"roomId":1,"owner":"Nam","date":"2027-06-01","title":"Lịch chặn","startTime":"15:00","endTime":"16:00"}
+  -> 201 {"ok":true}
+
+Trước: id 4, 2027-06-01 09:00–10:00, booked
+
+1. Dữ liệu hợp lệ, giờ mới còn trống
+PATCH /api/bookings/4/reschedule {"startTime":"11:00","endTime":"12:00"}
+  -> 501 {"error":"Chức năng đổi giờ chưa hoàn thành"}
+Sau: id 4, 2027-06-01 09:00–10:00, booked
+
+2. Giờ mới chồng "Lịch chặn" 15:00–16:00
+PATCH /api/bookings/4/reschedule {"startTime":"15:30","endTime":"16:30"}
+  -> 501 {"error":"Chức năng đổi giờ chưa hoàn thành"}
+Sau: id 4, 2027-06-01 09:00–10:00, booked

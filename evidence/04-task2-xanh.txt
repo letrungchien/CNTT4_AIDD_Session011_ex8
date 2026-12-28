@@ -1,0 +1,43 @@
+$ node --test tests/reschedule.test.js
+TAP version 13
+# Subtest: đổi giờ lịch không tồn tại trả 404
+ok 1 - đổi giờ lịch không tồn tại trả 404
+  ---
+  duration_ms: 104.16215
+  type: 'test'
+  ...
+# Subtest: giờ mới sai trả 400, lịch không đổi
+ok 2 - giờ mới sai trả 400, lịch không đổi
+  ---
+  duration_ms: 25.345169
+  type: 'test'
+  ...
+# Subtest: đổi giờ lịch đã hủy trả 409, lịch không đổi
+ok 3 - đổi giờ lịch đã hủy trả 409, lịch không đổi
+  ---
+  duration_ms: 11.409135
+  type: 'test'
+  ...
+# Subtest: đổi giờ lịch đã bắt đầu trả 409, lịch không đổi
+ok 4 - đổi giờ lịch đã bắt đầu trả 409, lịch không đổi
+  ---
+  duration_ms: 7.169977
+  type: 'test'
+  ...
+# Subtest: yêu cầu hợp lệ tạm trả 501, chưa lưu giờ mới (task 3 sẽ thay)
+ok 5 - yêu cầu hợp lệ tạm trả 501, chưa lưu giờ mới (task 3 sẽ thay)
+  ---
+  duration_ms: 9.11686
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 244.305516
+$ sha256sum tests/reschedule.test.js
+bce509324914a1dd9283a5b8327a5fc95c7e441433f6485a1742ba19b6059c3a  tests/reschedule.test.js

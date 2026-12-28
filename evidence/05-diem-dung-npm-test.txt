@@ -1,0 +1,135 @@
+$ npm test
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: đặt được một lịch hợp lệ
+ok 1 - đặt được một lịch hợp lệ
+  ---
+  duration_ms: 103.034148
+  type: 'test'
+  ...
+# Subtest: giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+ok 2 - giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+  ---
+  duration_ms: 8.329658
+  type: 'test'
+  ...
+# Subtest: đặt chồng giờ cùng phòng bị từ chối
+ok 3 - đặt chồng giờ cùng phòng bị từ chối
+  ---
+  duration_ms: 6.778951
+  type: 'test'
+  ...
+# Subtest: hai lịch liền kề đều được nhận
+ok 4 - hai lịch liền kề đều được nhận
+  ---
+  duration_ms: 9.827009
+  type: 'test'
+  ...
+# Subtest: chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+ok 5 - chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+  ---
+  duration_ms: 8.585786
+  type: 'test'
+  ...
+# Subtest: đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+ok 6 - đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+  ---
+  duration_ms: 5.816164
+  type: 'test'
+  ...
+# Subtest: hủy lịch chỉ đổi trạng thái, không xóa dòng
+ok 7 - hủy lịch chỉ đổi trạng thái, không xóa dòng
+  ---
+  duration_ms: 6.746572
+  type: 'test'
+  ...
+# Subtest: hủy lịch không tồn tại trả 404
+ok 8 - hủy lịch không tồn tại trả 404
+  ---
+  duration_ms: 1.934973
+  type: 'test'
+  ...
+# Subtest: hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt"
+ok 9 - hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt"
+  ---
+  duration_ms: 11.427316
+  type: 'test'
+  ...
+# Subtest: lịch ngày sau là chưa bắt đầu, kể cả khi giờ trong ngày nhỏ hơn giờ hiện tại
+ok 10 - lịch ngày sau là chưa bắt đầu, kể cả khi giờ trong ngày nhỏ hơn giờ hiện tại
+  ---
+  duration_ms: 0.59776
+  type: 'test'
+  ...
+# Subtest: lịch ngày trước là đã bắt đầu, kể cả khi giờ trong ngày lớn hơn giờ hiện tại
+ok 11 - lịch ngày trước là đã bắt đầu, kể cả khi giờ trong ngày lớn hơn giờ hiện tại
+  ---
+  duration_ms: 0.140835
+  type: 'test'
+  ...
+# Subtest: cùng ngày: sau giờ hiện tại là chưa bắt đầu, đúng giờ hoặc trước đó là đã bắt đầu
+ok 12 - cùng ngày: sau giờ hiện tại là chưa bắt đầu, đúng giờ hoặc trước đó là đã bắt đầu
+  ---
+  duration_ms: 0.081022
+  type: 'test'
+  ...
+# Subtest: khoảng giờ hợp lệ khi giờ kết thúc sau giờ bắt đầu
+ok 13 - khoảng giờ hợp lệ khi giờ kết thúc sau giờ bắt đầu
+  ---
+  duration_ms: 0.163684
+  type: 'test'
+  ...
+# Subtest: giờ kết thúc bằng hoặc trước giờ bắt đầu là không hợp lệ
+ok 14 - giờ kết thúc bằng hoặc trước giờ bắt đầu là không hợp lệ
+  ---
+  duration_ms: 0.988285
+  type: 'test'
+  ...
+# Subtest: giờ không đúng dạng HH:MM là không hợp lệ
+ok 15 - giờ không đúng dạng HH:MM là không hợp lệ
+  ---
+  duration_ms: 0.282522
+  type: 'test'
+  ...
+# Subtest: đổi giờ lịch không tồn tại trả 404
+ok 16 - đổi giờ lịch không tồn tại trả 404
+  ---
+  duration_ms: 96.548086
+  type: 'test'
+  ...
+# Subtest: giờ mới sai trả 400, lịch không đổi
+ok 17 - giờ mới sai trả 400, lịch không đổi
+  ---
+  duration_ms: 20.74843
+  type: 'test'
+  ...
+# Subtest: đổi giờ lịch đã hủy trả 409, lịch không đổi
+ok 18 - đổi giờ lịch đã hủy trả 409, lịch không đổi
+  ---
+  duration_ms: 13.644855
+  type: 'test'
+  ...
+# Subtest: đổi giờ lịch đã bắt đầu trả 409, lịch không đổi
+ok 19 - đổi giờ lịch đã bắt đầu trả 409, lịch không đổi
+  ---
+  duration_ms: 8.321341
+  type: 'test'
+  ...
+# Subtest: yêu cầu hợp lệ tạm trả 501, chưa lưu giờ mới (task 3 sẽ thay)
+ok 20 - yêu cầu hợp lệ tạm trả 501, chưa lưu giờ mới (task 3 sẽ thay)
+  ---
+  duration_ms: 10.83223
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 469.154103

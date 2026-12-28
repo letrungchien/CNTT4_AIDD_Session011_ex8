@@ -1,0 +1,14 @@
+- Lịch bắt đầu đúng giờ hiện tại coi là chưa bắt đầu: ĐỎ
+    not ok: cùng ngày: sau giờ hiện tại là chưa bắt đầu, đúng giờ hoặc trước đó là đã bắt đầu
+- Cho giờ kết thúc bằng giờ bắt đầu: ĐỎ
+    not ok: giờ kết thúc bằng hoặc trước giờ bắt đầu là không hợp lệ
+    not ok: giờ mới sai trả 400, lịch không đổi
+- Bỏ kiểm dạng giờ (nhận 9:00 và 24:00): ĐỎ
+    not ok: giờ không đúng dạng HH:MM là không hợp lệ
+    not ok: giờ mới sai trả 400, lịch không đổi
+- Bỏ kiểm lịch đã hủy: ĐỎ
+    not ok: đổi giờ lịch đã hủy trả 409, lịch không đổi
+- Bỏ kiểm lịch đã bắt đầu ở API đổi giờ: ĐỎ
+    not ok: đổi giờ lịch đã bắt đầu trả 409, lịch không đổi
+- Lưu giờ mới dù trả 501: ĐỎ
+    not ok: yêu cầu hợp lệ tạm trả 501, chưa lưu giờ mới (task 3 sẽ thay)

@@ -1,0 +1,131 @@
+$ node --test tests/reschedule.test.js
+TAP version 13
+# Subtest: đổi giờ lịch không tồn tại trả 404
+not ok 1 - đổi giờ lịch không tồn tại trả 404
+  ---
+  duration_ms: 99.918897
+  type: 'test'
+  location: '/home/claude/cntt4_aidd_session011_ex8/tests/reschedule.test.js:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'Không tìm thấy'
+    - 'Không tìm thấy lịch đặt'
+                     ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Không tìm thấy lịch đặt'
+  actual: 'Không tìm thấy'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/cntt4_aidd_session011_ex8/tests/reschedule.test.js:21:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: giờ mới sai trả 400, lịch không đổi
+not ok 2 - giờ mới sai trả 400, lịch không đổi
+  ---
+  duration_ms: 10.512013
+  type: 'test'
+  location: '/home/claude/cntt4_aidd_session011_ex8/tests/reschedule.test.js:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"startTime":"14:00","endTime":"14:00"}
+    
+    404 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/cntt4_aidd_session011_ex8/tests/reschedule.test.js:37:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: đổi giờ lịch đã hủy trả 409, lịch không đổi
+not ok 3 - đổi giờ lịch đã hủy trả 409, lịch không đổi
+  ---
+  duration_ms: 12.606818
+  type: 'test'
+  location: '/home/claude/cntt4_aidd_session011_ex8/tests/reschedule.test.js:43:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/cntt4_aidd_session011_ex8/tests/reschedule.test.js:47:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: đổi giờ lịch đã bắt đầu trả 409, lịch không đổi
+not ok 4 - đổi giờ lịch đã bắt đầu trả 409, lịch không đổi
+  ---
+  duration_ms: 9.798249
+  type: 'test'
+  location: '/home/claude/cntt4_aidd_session011_ex8/tests/reschedule.test.js:51:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/cntt4_aidd_session011_ex8/tests/reschedule.test.js:54:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: yêu cầu hợp lệ tạm trả 501, chưa lưu giờ mới (task 3 sẽ thay)
+not ok 5 - yêu cầu hợp lệ tạm trả 501, chưa lưu giờ mới (task 3 sẽ thay)
+  ---
+  duration_ms: 6.952857
+  type: 'test'
+  location: '/home/claude/cntt4_aidd_session011_ex8/tests/reschedule.test.js:58:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 501
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 501
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/cntt4_aidd_session011_ex8/tests/reschedule.test.js:61:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 207.046573
+$ sha256sum tests/reschedule.test.js
+bce509324914a1dd9283a5b8327a5fc95c7e441433f6485a1742ba19b6059c3a  tests/reschedule.test.js
